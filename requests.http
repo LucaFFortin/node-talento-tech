@@ -1,0 +1,70 @@
+### Este archivo funciona con la extensión "REST Client" de VSCode.
+### Hacé clic en "Send Request" arriba de cada bloque para probarlo.
+
+@baseUrl = http://localhost:3000
+@token = PEGAR_ACA_EL_TOKEN_QUE_DEVUELVE_EL_LOGIN
+
+### Health check
+GET {{baseUrl}}/
+
+### Login (copiá el "token" de la respuesta y pegalo arriba en @token)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@techlab.com",
+  "password": "admin1234"
+}
+
+### Login con credenciales inválidas -> 401
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@techlab.com",
+  "password": "incorrecta"
+}
+
+### Listar productos (público)
+GET {{baseUrl}}/api/products
+
+### Obtener un producto por ID (público)
+GET {{baseUrl}}/api/products/ALGUN_ID
+
+### Crear producto (protegido)
+POST {{baseUrl}}/api/products/create
+Content-Type: application/json
+Authorization: {{token}}
+
+{
+  "nombre": "Mouse Inalámbrico",
+  "descripcion": "Mouse ergonómico con batería recargable",
+  "precio": 12500,
+  "stock": 40,
+  "categoria": "Periféricos"
+}
+
+### Actualizar producto (protegido, bonus)
+PUT {{baseUrl}}/api/products/ALGUN_ID
+Content-Type: application/json
+Authorization: {{token}}
+
+{
+  "stock": 35
+}
+
+### Eliminar producto (protegido)
+DELETE {{baseUrl}}/api/products/ALGUN_ID
+Authorization: {{token}}
+
+### Crear producto SIN token -> 401
+POST {{baseUrl}}/api/products/create
+Content-Type: application/json
+
+{
+  "nombre": "Test",
+  "precio": 100
+}
+
+### Ruta inexistente -> 404
+GET {{baseUrl}}/esto/no/existe
