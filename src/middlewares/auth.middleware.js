@@ -1,7 +1,3 @@
-// src/middlewares/auth.middleware.js
-// Protege rutas verificando el Bearer token recibido en el header Authorization.
-// 401 -> no vino token (no autenticado)
-// 403 -> vino un token, pero es inválido o expiró (no autorizado)
 import jwt from 'jsonwebtoken';
 
 const verifyToken = (req, res, next) => {

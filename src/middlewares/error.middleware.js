@@ -1,7 +1,3 @@
-// src/middlewares/error.middleware.js
-
-// Se registra después de todas las rutas: si una petición llegó hasta acá
-// es porque ninguna ruta definida la manejó -> 404.
 export const notFoundHandler = (req, res) => {
   res.status(404).json({
     ok: false,
@@ -9,14 +5,9 @@ export const notFoundHandler = (req, res) => {
   });
 };
 
-// Manejador de errores centralizado. Se registra al final de todo con 4
-// parámetros (err, req, res, next), que es lo que Express usa para
-// reconocerlo como error handler.
 export const errorHandler = (err, req, res, next) => {
   console.error(err);
 
-  // Errores que vienen del SDK de Firebase (por ejemplo, el servicio de
-  // datos en la nube no responde) se traducen a 500, según lo pedido.
   const esErrorDeFirebase = err?.name === 'FirebaseError' || err?.code === 'unavailable';
 
   if (esErrorDeFirebase) {

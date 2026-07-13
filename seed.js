@@ -1,9 +1,3 @@
-// seed.js
-// Utilidad para crear el primer documento de producto en Firestore, con
-// estructura y tipos de datos definidos (pedido en el Requerimiento #6).
-//
-// Uso: primero configurá tus credenciales REALES de Firebase en .env, y
-// después corré: npm run seed
 import 'dotenv/config';
 import productsModel from './src/models/products.model.js';
 

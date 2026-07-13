@@ -1,8 +1,5 @@
-// src/utils/withTimeout.js
-// Acota el tiempo de espera de una promesa (pensado para llamadas a
-// Firestore u otros servicios externos). Si no responde a tiempo, rechaza
-// con un error marcado como statusCode 500, que errorHandler traduce a la
-// respuesta esperada por el Requerimiento de manejo de errores.
+// Acota el tiempo de espera de una promesa, pensado para llamadas a
+// Firestore u otros servicios externos
 const DEFAULT_TIMEOUT_MS = Number(process.env.EXTERNAL_SERVICE_TIMEOUT_MS) || 8000;
 
 export const withTimeout = (promise, ms = DEFAULT_TIMEOUT_MS) => {

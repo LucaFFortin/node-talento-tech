@@ -1,5 +1,3 @@
-// Capa de controladores: recibe el request, valida lo básico, delega en el
-// servicio correspondiente y arma la respuesta HTTP.
 import productsService from '../services/products.service.js';
 
 const getProducts = async (req, res, next) => {
